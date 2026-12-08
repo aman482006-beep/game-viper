@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d12" />
+  <meta name="description" content="SILENT VIPER — a cinematic target-identification game." />
+  <title>SILENT VIPER // FIELD OPERATIONS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <div class="scanlines"></div>
+
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">SV</span><span>SILENT<span class="brand-dim">VIPER</span></span></div>
+      <div class="top-meta"><span class="live-dot"></span> FIELD NETWORK <b>ONLINE</b><span class="top-divider"></span> OPERATOR <b>VIPER-07</b></div>
+      <button class="icon-button" id="soundToggle" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+
+    <aside class="left-rail">
+      <div class="rail-label">OPERATION</div>
+      <div class="chapter-number" id="chapterNumber">01</div>
+      <div class="chapter-name" id="chapterName">DUSK<br>PROTOCOL</div>
+      <div class="rail-line"></div>
+      <div class="rail-stat"><span>SECTOR</span><b id="sector">01-A</b></div>
+      <div class="rail-stat"><span>THREAT</span><b class="threat-low">ELEVATED</b></div>
+      <div class="rail-stat"><span>VISIBILITY</span><b>42%</b></div>
+    </aside>
+
+    <main class="mission-panel" id="missionPanel">
+      <div class="eyebrow"><span class="eyebrow-line"></span> INCOMING TRANSMISSION <span class="eyebrow-line"></span></div>
+      <div class="mission-kicker">FIELD BRIEFING <span id="missionCode">SV-001</span></div>
+      <h1 id="missionTitle">THE LAST<br><i>WITNESS</i></h1>
+      <p class="mission-copy" id="missionCopy">A courier has entered the old quarter. Identify the individual carrying the classified package. Avoid civilian exposure. One opportunity.</p>
+      <div class="objective-box">
+        <div class="objective-icon">⌖</div>
+        <div><span>PRIMARY OBJECTIVE</span><b id="objectiveText">Identify the courier in the plaza</b></div>
+      </div>
+      <div class="clue-list" id="clueList">
+        <div class="clue"><span>01</span><b>AMBER FIELD JACKET</b><i>CONFIRMED</i></div>
+        <div class="clue"><span>02</span><b>CYAN DOCUMENT CASE</b><i>CONFIRMED</i></div>
+        <div class="clue"><span>03</span><b>RIGHT-HAND WRIST BAND</b><i>PARTIAL</i></div>
+      </div>
+      <button class="primary-button" id="deployButton"><span>INITIALIZE OPERATION</span><b>↗</b></button>
+      <div class="panel-foot"><span>CLASSIFICATION: <b>SECRET</b></span><span>BUILD 1.0.0 // 2026</span></div>
+    </main>
+
+    <section class="hud hidden" id="hud">
+      <div class="hud-top">
+        <div class="hud-chip"><span class="hud-label">MISSION</span><b id="hudMission">01 / THE LAST WITNESS</b></div>
+        <div class="hud-chip center-chip"><span class="live-dot"></span> LIVE FEED <b>CAM 04</b></div>
+        <div class="hud-chip right-chip"><span class="hud-label">WIND</span><b id="windReadout">→ 2.4 M/S</b></div>
+      </div>
+      <div class="target-intel">
+        <div class="intel-head"><span>INTELLIGENCE // TARGET PROFILE</span><span class="intel-status">UNVERIFIED</span></div>
+        <div class="intel-body" id="hudClues"></div>
+      </div>
+      <div class="scope-frame">
+        <div class="scope-corner tl"></div><div class="scope-corner tr"></div><div class="scope-corner bl"></div><div class="scope-corner br"></div>
+        <div class="scope-crosshair"><span></span><i></i></div>
+        <div class="scope-readout top-left">OPTICAL ZOOM <b>4.0x</b></div>
+        <div class="scope-readout top-right">RANGE <b id="rangeReadout">-- M</b></div>
+        <div class="scope-readout bottom-left">STABILITY <b>88%</b></div>
+        <div class="scope-readout bottom-right">WIND <b id="scopeWind">2.4 M/S</b></div>
+      </div>
+      <div class="hud-bottom">
+        <div class="control-hint"><kbd>W A S D</kbd> PAN CAMERA <kbd>DRAG</kbd> LOOK <kbd>SCROLL</kbd> ZOOM</div>
+        <div class="shot-status"><span class="shot-dot"></span><b id="shotStatus">ROUND CHAMBERED</b></div>
+        <button id="fireButton" class="fire-button">TAKE THE SHOT <span>↗</span></button>
+      </div>
+      <div class="wind-meter"><span>WIND VECTOR</span><div class="wind-track"><i id="windIndicator"></i></div><b id="windValue">2.4</b></div>
+      <div class="toast" id="toast"></div>
+    </section>
+
+    <section class="result-screen hidden" id="resultScreen">
+      <div class="result-scan">AFTER ACTION REPORT // ENCRYPTED</div>
+      <div class="result-stamp" id="resultStamp">CONFIRMED</div>
+      <h2 id="resultTitle">OBJECTIVE<br><i>COMPLETE</i></h2>
+      <p id="resultCopy">Target verified. Operation concluded.</p>
+      <div class="result-stats">
+        <div><span>ACCURACY</span><b id="resultAccuracy">100%</b></div>
+        <div><span>CIVILIAN EXPOSURE</span><b id="resultExposure">NONE</b></div>
+        <div><span>TIME ELAPSED</span><b id="resultTime">00:42</b></div>
+      </div>
+      <button class="primary-button" id="nextMissionButton"><span>CONTINUE TO NEXT OPERATION</span><b>↗</b></button>
+      <button class="text-button" id="replayButton">REPLAY OPERATION</button>
+    </section>
+
+    <div class="bottom-brand"><span>SV / TACTICAL SIMULATION</span><span>RESTRICTED ACCESS // DO NOT DISTRIBUTE</span></div>
+    <div class="loading" id="loading"><div class="loader-mark">SV</div><div class="loader-track"><i></i></div><span>CONSTRUCTING THEATRE OF OPERATIONS</span></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
